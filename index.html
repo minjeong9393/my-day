@@ -91,6 +91,7 @@ img{display:block;max-width:100%}
   border-top:1px solid var(--line);background:var(--bg);
 }
 .panel-settings{display:none}
+.panel-report{display:none}
 
 /* ── 공통 조각 ───────────────────────────────────────────── */
 .brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
@@ -649,6 +650,140 @@ img{display:block;max-width:100%}
 }
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ── 계획 vs 실제 · 시간격차 ─────────────────────────────── */
+.over{color:#C05621}
+.under{color:#3B6BC4}
+.on{color:var(--text-2)}
+.pgap{
+  margin-left:auto;font-size:10px;font-weight:800;letter-spacing:0;
+  padding:1px 5px;border-radius:6px;background:var(--surface);border:1px solid var(--line);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.pgap.over{background:#FFF6ED;border-color:#FBDCC0}
+.pgap.under{background:#EFF4FE;border-color:#D5E2FB}
+.lg-gap{
+  display:flex;align-items:center;gap:12px;margin:-2px 0 12px;
+  border:1px solid var(--line);border-radius:var(--r);padding:9px 10px;background:#FCFCFD;
+}
+.lg-gap .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.grow-row{display:flex;align-items:center;gap:7px}
+.grow-row .gk{font-size:9.5px;font-weight:800;color:var(--text-3);width:20px;flex:0 0 auto}
+.grow-row .gbar{flex:1;min-width:0;height:6px;border-radius:3px;background:#EEF0F3;overflow:hidden;display:block}
+.grow-row .gbar i{display:block;height:100%;border-radius:3px;transition:width .3s}
+.grow-row .gbar .plan{background:#D6DAE0}
+.grow-row .gbar .real{background:var(--text)}
+.grow-row b{font-size:10.5px;font-weight:800;color:var(--text-2);width:42px;text-align:right;flex:0 0 auto}
+.gside{flex:0 0 auto;text-align:right;padding-left:10px;border-left:1px solid var(--line)}
+.gcap{display:block;font-size:9px;font-weight:800;color:var(--text-3);letter-spacing:.02em}
+.gval{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;margin-top:1px}
+.gsub{display:block;font-size:9px;font-weight:700;color:var(--text-4);margin-top:1px}
+.planpick{margin-bottom:7px}
+.planline{display:flex;align-items:center;gap:6px}
+.planline input{
+  width:74px;height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 8px;
+  font-size:13px;font-weight:700;background:#fff;
+}
+.planline > span{font-size:11px;font-weight:800;color:var(--text-3)}
+.planline .planhint{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--text-3)}
+.field > label .lbl2{font-weight:700;color:var(--text-4);letter-spacing:0;margin-left:3px}
+.chips.emojis .emo{
+  width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;
+  display:grid;place-items:center;font-size:15px;color:var(--text-3);font-weight:800;
+}
+.chips.emojis .emo:hover{background:var(--surface)}
+.chips.emojis .emo[aria-pressed="true"]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text);background:#fff;color:var(--text)}
+.chips .chip.daychip{width:34px;justify-content:center;padding:0}
+.act .streak{
+  font-size:9.5px;font-weight:800;color:#B45309;background:#FFF7E3;border:1px solid #F6E2B0;
+  border-radius:5px;padding:1px 4px;white-space:nowrap;
+}
+.daystats{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-2px 0 10px;
+  font-size:10.5px;font-weight:700;color:var(--text-3);
+}
+.daystats b{color:var(--text-2);font-weight:800}
+.daystats b.over{color:#C05621}
+.daystats b.under{color:#3B6BC4}
+.daystats .grow{flex:1}
+.mcell .mood{font-size:11px;line-height:1;flex:0 0 auto;margin-left:auto;margin-right:2px}
+.moodchip[aria-pressed="true"]{background:#FFF9EC;border-color:#F0D69A;color:#7A5A06}
+.notebox{
+  width:100%;min-height:72px;border:1px solid var(--line-2);border-radius:9px;padding:9px 10px;
+  font-size:13px;line-height:1.55;font-family:inherit;font-weight:600;resize:vertical;margin-top:8px;background:#fff;
+}
+.notebox:focus{border-color:var(--text-3)}
+
+/* ── 리포트 ─────────────────────────────────────────────── */
+.rep-panel{padding-top:0}
+.rep{display:flex;flex-direction:column;gap:10px;padding-bottom:6px}
+.rep-bar{display:flex;align-items:center;gap:8px}
+.rep-chips{display:flex;gap:4px}
+.rep-chips .chip{
+  height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;
+  font-size:11.5px;font-weight:800;color:var(--text-2);
+}
+.rep-chips .chip[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#fff}
+.rep-label{flex:1;min-width:0;text-align:center;font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpis{display:grid;gap:6px}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi{
+  border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;
+  display:flex;flex-direction:column;gap:1px;min-width:0;
+}
+.kpi .kk{font-size:9.5px;font-weight:800;color:var(--text-3);letter-spacing:.01em}
+.kpi .kv{font-size:17px;font-weight:800;letter-spacing:-.04em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .ks{font-size:9.5px;font-weight:700;color:var(--text-4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.kp .stars{display:flex;gap:1px;margin:2px 0 1px}
+.kpi.kp .stars svg{width:12px;height:12px}
+.rcard{border:1px solid var(--line);border-radius:var(--r);padding:12px;background:#fff}
+.rchead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.rchead h3{font-size:12px;font-weight:800;letter-spacing:-.01em}
+.rchead .rmeta{margin-left:auto;font-size:10px;font-weight:700;color:var(--text-4)}
+.legend{display:flex;align-items:center;gap:4px;margin-left:auto;font-size:9.5px;font-weight:700;color:var(--text-3)}
+.legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-left:5px}
+.legend i.plan{background:#D6DAE0}
+.legend i.real{background:var(--text)}
+.rbars{display:flex;flex-direction:column;gap:5px}
+.rbar{display:grid;grid-template-columns:44px minmax(0,1fr) 40px 44px;align-items:center;gap:7px}
+.rbar .rbl{font-size:9.5px;font-weight:800;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar.today .rbl{color:var(--text)}
+.rbtrack{position:relative;display:block;height:12px;border-radius:4px;background:#F3F4F6;overflow:hidden}
+.rbtrack i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;display:block}
+.rbtrack i.plan{background:#E1E4E8}
+.rbtrack i.real{background:var(--text);opacity:.88}
+.rbtrack i.real.over{background:#C05621}
+.rbar .rbv{font-size:10px;font-weight:800;color:var(--text-2);text-align:right}
+.rbar .rbg{font-size:9.5px;font-weight:800;text-align:right}
+.rcat{display:grid;grid-template-columns:20px 46px minmax(0,1fr) 48px 30px 44px;align-items:center;gap:6px;padding:3px 0}
+.rcico{font-size:13px;text-align:center}
+.rcname{font-size:10.5px;font-weight:800;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rctrack{height:8px;border-radius:4px;background:#F3F4F6;overflow:hidden;display:block}
+.rctrack i{display:block;height:100%;border-radius:4px;background:var(--text);opacity:.82}
+.rcv{font-size:10px;font-weight:800;color:var(--text);text-align:right;white-space:nowrap}
+.rcp{font-size:9.5px;font-weight:700;color:var(--text-3);text-align:right}
+.rcg{font-size:9px;font-weight:800;text-align:right;white-space:nowrap}
+.rroutines{display:flex;flex-direction:column;gap:1px;margin-top:9px;border-top:1px solid var(--line);padding-top:7px}
+.rroutine{display:flex;align-items:center;gap:6px;padding:4px 2px;font-size:11px}
+.rroutine .rn{flex:1;min-width:0;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rroutine .rd{font-size:9.5px;font-weight:800;color:var(--text-4)}
+.rroutine .rc{font-size:10px;font-weight:800;color:var(--text-2)}
+.rroutine .rs{font-size:9.5px;font-weight:800;color:#B45309;background:#FFF7E3;border:1px solid #F6E2B0;border-radius:5px;padding:0 4px}
+.rnote{display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-top:1px solid var(--line)}
+.rnote:first-of-type{border-top:0}
+.rnote .nd{font-size:9.5px;font-weight:800;color:var(--text-3);width:58px;flex:0 0 auto;padding-top:1px}
+.rnote .nm{font-size:13px;line-height:1.2;flex:0 0 auto}
+.rnote .nt{flex:1;min-width:0;font-size:11px;font-weight:600;color:var(--text-2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rnote .nt i{color:var(--text-4);font-style:normal}
+.rep-empty{
+  font-size:11px;font-weight:600;color:var(--text-3);line-height:1.6;
+  border:1px dashed var(--line-2);border-radius:9px;padding:12px;text-align:center;
+}
+.rhint{font-size:10px;font-weight:600;color:var(--text-4);margin-top:8px;line-height:1.5}
+.linkbtn{font-size:10px;font-weight:800;color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.sheet.wide{width:min(720px,calc(100vw - 40px));max-height:min(88vh,820px)}
+
 /* ── 반응형 ─────────────────────────────────────────────── */
 @media (max-width:1279px) and (min-width:1024px){
   .shell{grid-template-columns:292px 352px minmax(0,1fr)}
@@ -704,6 +839,13 @@ img{display:block;max-width:100%}
   .yr-cell{height:38px}
   .yr-m{font-size:9px;position:sticky;left:0}
   .set-wrap{max-width:none}
+  .kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi .kv{font-size:16px}
+  .rbar{grid-template-columns:38px minmax(0,1fr) 36px 40px;gap:5px}
+  .rcat{grid-template-columns:18px 42px minmax(0,1fr) 44px 26px;gap:5px}
+  .rcat .rcg{display:none}
+  .sheet.wide{width:100%;max-height:min(92dvh,900px)}
+  .rep-panel{padding:2px 12px 16px}
   .panel-foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   .sheet{
     left:0;right:0;bottom:0;top:auto;transform:none;width:100%;max-height:min(90dvh,860px);
@@ -1072,10 +1214,11 @@ function xlBuild(book) {
    ══════════════════════════════════════════════════════════════ */
 
 var DB_URL = 'https://scmj-7f5e5-default-rtdb.asia-southeast1.firebasedatabase.app';
-var APP_VER = '1.0.0';
+var APP_VER = '2.0.0';
 var LS_STATE = 'myday.v1.state';
 var LS_UI = 'myday.v1.ui';
 var LS_ROOM = 'myday.v1.room';
+var LS_PREFS = 'myday.v1.prefs';
 var IDB_NAME = 'myday';
 var INVITE_BASE = 'https://minjeong9393.github.io/my-day/';
 
@@ -1096,7 +1239,16 @@ var CATS = [
   { key:'etc',    label:'기타', icon:'✦' }
 ];
 var GOAL_ICONS = ['📈','🌿','🙂','💪','💰','🎯','📚','✈️','🏠','❤️','🌙','✨'];
-var STICKERS = ['❤️','☕','🎄','🐱','🌸','✨','🎂','🍀','🌊','📷'];
+var STICKERS = ['❤️','☕','🎄','🐱','🌸','✨','🎂','🍀','🌊','📷','🎬','🎧','🍜','🥗','🏃','📚'];
+var LOG_EMOJIS = ['', '🎯','📚','💻','🏃','🥗','☕','🧹','💬','🎨','🎧','🛌','🚿','🚌','💊','📝','🧘','🍳'];
+var MOODS = [
+  { v:'😄', label:'좋음' },
+  { v:'🙂', label:'괜찮음' },
+  { v:'😐', label:'보통' },
+  { v:'😪', label:'지침' },
+  { v:'😣', label:'힘듦' },
+  { v:'🔥', label:'집중' }
+];
 var EV_COLORS = [
   { v:'', bg:'#F3F4F6', ink:'#6B7280' },
   { v:'#EAF1FE', bg:'#EAF1FE', ink:'#3B6BC4' },
@@ -1135,6 +1287,7 @@ var IC = {
   spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>',
   star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8L12 3.6z"/></svg>',
   starline:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8L12 3.6z"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><rect x="7.5" y="12" width="3" height="5" rx="1"/><rect x="13" y="8" width="3" height="9" rx="1"/><rect x="18" y="5" width="2.4" height="12" rx="1"/></svg>',
   fold:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5L12 16l6.5-6.5"/></svg>'
 };
 function ic(n){ return IC[n] || ''; }
@@ -1238,7 +1391,7 @@ function starsHtml(n, cls){
 
 /* ── 상태 ───────────────────────────────────────────────── */
 function blankState(){
-  return { v:2, logs:[], goals:[], actions:[], events:[], photos:{}, removed:{}, timer:null, seeded:0, updatedAt:0 };
+  return { v:3, logs:[], goals:[], actions:[], events:[], notes:[], photos:{}, removed:{}, timer:null, seeded:0, updatedAt:0 };
 }
 function num(v, d){ var n = Number(v); return isFinite(n) ? n : d; }
 function str(v){ return v == null ? '' : String(v); }
@@ -1247,9 +1400,12 @@ function normLog(x){
   var date = isYmd(x.date) ? x.date : todayStr();
   var start = /^\d{1,2}:\d{2}$/.test(str(x.start)) ? str(x.start) : '';
   var end = /^\d{1,2}:\d{2}$/.test(str(x.end)) ? str(x.end) : '';
+  var emoji = str(x.emoji);
+  if (LOG_EMOJIS.indexOf(emoji) < 0) emoji = '';
   return {
     id: str(x.id) || uid(), date: date, title: str(x.title).slice(0, 80), cat: str(x.cat) || 'etc',
     start: start, end: end, minutes: Math.max(0, Math.round(num(x.minutes, 0))),
+    planMin: clamp(Math.round(num(x.planMin, 0)), 0, 1440), emoji: emoji,
     rating: clamp(Math.round(num(x.rating, 0)), 0, 5), memo: str(x.memo).slice(0, 600),
     updatedAt: num(x.updatedAt, Date.now())
   };
@@ -1262,15 +1418,33 @@ function normGoal(x, i){
     updatedAt: num(x.updatedAt, Date.now())
   };
 }
+function normDays(v){
+  var s = str(v);
+  if (!/^[01]{7}$/.test(s)) return '';
+  return s === '0000000' ? '' : s;
+}
 function normAction(x){
   if (!x || typeof x !== 'object') return null;
   var st = Math.round(num(x.state, 0));
+  var days = normDays(x.days);
+  if (!days && str(x.repeat) === 'daily') days = '1111111';
   return {
     id: str(x.id) || uid(), date: isYmd(x.date) ? x.date : todayStr(),
     text: str(x.text).slice(0, 120), state: st === 1 ? 1 : (st === 2 ? 2 : 0),
-    repeat: str(x.repeat) === 'daily' ? 'daily' : '', parent: str(x.parent), tpl: x.tpl ? 1 : 0,
+    repeat: days === '1111111' ? 'daily' : '', days: days,
+    parent: str(x.parent), tpl: x.tpl ? 1 : 0,
     tplId: str(x.tplId), createdAt: num(x.createdAt, 0), updatedAt: num(x.updatedAt, Date.now())
   };
+}
+function normNote(x){
+  if (!x || typeof x !== 'object') return null;
+  var date = isYmd(x.date) ? x.date : '';
+  if (!date) return null;
+  var mood = str(x.mood);
+  if (!MOODS.some(function (m){ return m.v === mood; })) mood = '';
+  var text = str(x.text).slice(0, 1200);
+  if (!mood && !text) return null;
+  return { id: date, date: date, mood: mood, text: text, updatedAt: num(x.updatedAt, Date.now()) };
 }
 function normEvent(x){
   if (!x || typeof x !== 'object') return null;
@@ -1291,6 +1465,7 @@ function normState(raw){
   if (Array.isArray(raw.goals)) s.goals = raw.goals.map(normGoal).filter(Boolean);
   if (Array.isArray(raw.actions)) s.actions = raw.actions.map(normAction).filter(Boolean);
   if (Array.isArray(raw.events)) s.events = raw.events.map(normEvent).filter(Boolean);
+  if (Array.isArray(raw.notes)) s.notes = raw.notes.map(normNote).filter(Boolean);
   s.goals.sort(function (a, b){ return (a.order || 0) - (b.order || 0); });
   if (raw.photos && typeof raw.photos === 'object' && !Array.isArray(raw.photos)) {
     Object.keys(raw.photos).forEach(function (k){
@@ -1307,6 +1482,7 @@ function normState(raw){
   if (raw.timer && typeof raw.timer === 'object' && num(raw.timer.startAt, 0) > 0) {
     s.timer = { startAt: num(raw.timer.startAt, 0), title: str(raw.timer.title).slice(0, 80), cat: str(raw.timer.cat) || 'etc' };
   }
+  s.v = 3;
   s.seeded = raw.seeded ? 1 : 0;
   s.updatedAt = num(raw.updatedAt, 0);
   return s;
@@ -1320,7 +1496,7 @@ function loadStateLs(){
   try { return normState(JSON.parse(raw)); } catch (e) { return null; }
 }
 function loadUi(){
-  var u = { date: todayStr(), view:'month', cursor: todayStr(), tab:'log', goalsCollapsed:false, timerTitle:'' };
+  var u = { date: todayStr(), view:'month', cursor: todayStr(), tab:'log', goalsCollapsed:false, timerTitle:'', reportPeriod:'week' };
   var raw = lsGet(LS_UI);
   if (raw) {
     try {
@@ -1328,9 +1504,10 @@ function loadUi(){
       if (isYmd(o.date)) u.date = o.date;
       if (['month','week','day','year'].indexOf(o.view) >= 0) u.view = o.view;
       if (isYmd(o.cursor)) u.cursor = o.cursor;
-      if (['log','goals','cal','settings'].indexOf(o.tab) >= 0) u.tab = o.tab;
+      if (['log','goals','cal','report','settings'].indexOf(o.tab) >= 0) u.tab = o.tab;
       u.goalsCollapsed = !!o.goalsCollapsed;
       u.timerTitle = str(o.timerTitle).slice(0, 80);
+      if (['day','week','month'].indexOf(o.reportPeriod) >= 0) u.reportPeriod = o.reportPeriod;
     } catch (e) {}
   }
   return u;
@@ -1338,12 +1515,28 @@ function loadUi(){
 function saveUi(){
   lsSet(LS_UI, JSON.stringify({
     date: ui.date, view: ui.view, cursor: ui.cursor, tab: ui.tab,
-    goalsCollapsed: !!ui.goalsCollapsed, timerTitle: ui.timerTitle
+    goalsCollapsed: !!ui.goalsCollapsed, timerTitle: ui.timerTitle, reportPeriod: ui.reportPeriod
   }));
 }
 
+/* ── 이 기기 설정 (시급·생산 카테고리) ──────────────────── */
+function loadPrefs(){
+  var p = { hourly: 0, prod: ['growth','work','study'] };
+  var raw = lsGet(LS_PREFS);
+  if (raw) {
+    try {
+      var o = JSON.parse(raw) || {};
+      p.hourly = clamp(Math.round(num(o.hourly, 0)), 0, 1000000);
+      if (Array.isArray(o.prod)) p.prod = o.prod.filter(function (k){ return CATS.some(function (c){ return c.key === k; }); });
+    } catch (e) {}
+  }
+  return p;
+}
+function savePrefs(p){ lsSet(LS_PREFS, JSON.stringify(p)); prefs = p; }
+
 var state = loadStateLs() || blankState();
 var ui = loadUi();
+var prefs = loadPrefs();
 var applyingRemote = false;
 
 /* ── IndexedDB (사진 포함 전체 상태) ─────────────────────── */
@@ -1397,7 +1590,7 @@ function persistNow(){
   state.updatedAt = Date.now();
   var light = {
     v: state.v, logs: state.logs, goals: state.goals, actions: state.actions, events: state.events,
-    photos: {}, removed: state.removed, timer: state.timer, seeded: state.seeded, updatedAt: state.updatedAt
+    notes: state.notes, photos: {}, removed: state.removed, timer: state.timer, seeded: state.seeded, updatedAt: state.updatedAt
   };
   var json = '';
   try { json = JSON.stringify(light); } catch (e) { json = ''; }
@@ -1433,13 +1626,15 @@ function renderShell(){
       '<section class="panel panel-log" data-panel="log" aria-label="타임로그"></section>' +
       '<section class="panel panel-goals" data-panel="goals" aria-label="핵심 가치와 오늘의 행동"></section>' +
       '<section class="panel panel-cal" data-panel="cal" aria-label="캘린더"></section>' +
+      '<section class="panel panel-report" data-panel="report" aria-label="리포트"></section>' +
       '<section class="panel panel-settings" data-panel="settings" aria-label="설정"></section>';
     SHELL_READY = true;
   }
   var tabs = [
     { k:'log', label:'타임로그', icon:'clock' },
-    { k:'goals', label:'오늘의 행동', icon:'checkcircle' },
+    { k:'goals', label:'행동', icon:'checkcircle' },
     { k:'cal', label:'캘린더', icon:'calendar' },
+    { k:'report', label:'리포트', icon:'chart' },
     { k:'settings', label:'설정', icon:'gear' }
   ];
   el('tabbar').innerHTML = tabs.map(function (t){
@@ -1456,6 +1651,7 @@ function renderAll(){
   renderLogPanel();
   renderGoalsPanel();
   renderCalPanel();
+  renderReportPanel();
   renderSettingsPanel();
   refreshSyncPill();
   refreshTimerTick(true);
@@ -1491,6 +1687,8 @@ function syncSheetFields(){
   }
   if (s.kind === 'goal' && el('goalTitle')) d.title = formVal('goalTitle');
   if (s.kind === 'action' && el('actText')) d.text = formVal('actText');
+  if (s.kind === 'day' && el('noteText')) d.text = formVal('noteText');
+  if (s.kind === 'prefs' && el('hourlyRate')) d.hourly = formVal('hourlyRate');
 }
 function sheetSpec(kind, data){
   if (kind === 'log') return logSheetSpec(data);
@@ -1499,6 +1697,8 @@ function sheetSpec(kind, data){
   if (kind === 'action') return actionSheetSpec(data);
   if (kind === 'day') return daySheetSpec(data);
   if (kind === 'settings') return settingsSheetSpec();
+  if (kind === 'report') return reportSheetSpec();
+  if (kind === 'prefs') return prefsSheetSpec();
   if (kind === 'confirm') return confirmSheetSpec(data);
   return { title:'', body:'' };
 }
@@ -1541,7 +1741,7 @@ function renderSheet(){
   root.classList.add('on');
   root.innerHTML =
     '<div class="scrim" data-act="sheet-close"></div>' +
-    '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(spec.title) + '">' +
+    '<div class="sheet' + (spec.wide ? ' wide' : '') + '" role="dialog" aria-modal="true" aria-label="' + esc(spec.title) + '">' +
       '<div class="grab"></div>' +
       '<div class="sheet-h"><h3>' + esc(spec.title) + '</h3>' + (spec.head || '') +
         '<button class="iconbtn" data-act="sheet-close" aria-label="닫기">' + ic('x') + '</button></div>' +
@@ -1604,7 +1804,7 @@ function downloadBlob(blob, filename){
 
 /* ── Firebase 동기화 ────────────────────────────────────── */
 var sync = { room:'', key:'', status:'off', pending:0, error:'', es:null, timer:null, retry:0, lastSync:0, markT:null };
-var COLLS = ['logs', 'goals', 'actions', 'events'];
+var COLLS = ['logs', 'goals', 'actions', 'events', 'notes'];
 
 function encodeRoomKey(code){
   var s = String(code || '').trim();
@@ -1732,9 +1932,10 @@ function markUpdated(){
 }
 
 function syncBody(coll, r){
-  if (coll === 'logs') return { id:r.id, date:r.date, title:r.title, cat:r.cat, start:r.start, end:r.end, minutes:r.minutes, rating:r.rating, memo:r.memo, updatedAt:r.updatedAt };
+  if (coll === 'logs') return { id:r.id, date:r.date, title:r.title, cat:r.cat, start:r.start, end:r.end, minutes:r.minutes, planMin:r.planMin || 0, emoji:r.emoji || '', rating:r.rating, memo:r.memo, updatedAt:r.updatedAt };
   if (coll === 'goals') return { id:r.id, title:r.title, icon:r.icon, order:r.order, seed:r.seed || 0, updatedAt:r.updatedAt };
-  if (coll === 'actions') return { id:r.id, date:r.date, text:r.text, state:r.state, repeat:r.repeat, parent:r.parent, tpl:r.tpl || 0, tplId:r.tplId || '', createdAt:r.createdAt, updatedAt:r.updatedAt };
+  if (coll === 'actions') return { id:r.id, date:r.date, text:r.text, state:r.state, repeat:r.repeat, days:r.days || '', parent:r.parent, tpl:r.tpl || 0, tplId:r.tplId || '', createdAt:r.createdAt, updatedAt:r.updatedAt };
+  if (coll === 'notes') return { id:r.id, date:r.date, mood:r.mood || '', text:r.text || '', updatedAt:r.updatedAt };
   return { id:r.id, date:r.date, title:r.title, start:r.start, end:r.end, memo:r.memo, photoId:r.photoId, sticker:r.sticker, color:r.color, createdAt:r.createdAt, updatedAt:r.updatedAt };
 }
 
@@ -1793,7 +1994,7 @@ function listFrom(raw){
 function collFrom(name, raw){
   var out = [];
   listFrom(raw).forEach(function (v){
-    var n = name === 'logs' ? normLog(v) : name === 'goals' ? normGoal(v) : name === 'actions' ? normAction(v) : normEvent(v);
+    var n = name === 'logs' ? normLog(v) : name === 'goals' ? normGoal(v) : name === 'actions' ? normAction(v) : name === 'notes' ? normNote(v) : normEvent(v);
     if (n) out.push(n);
   });
   return out;
@@ -1858,10 +2059,10 @@ function syncPull(opts){
   return withPending(function (){
     return Promise.all([
       dbGet(base + '/logs.json'), dbGet(base + '/goals.json'), dbGet(base + '/actions.json'),
-      dbGet(base + '/events.json'), dbGet(base + '/removed.json')
+      dbGet(base + '/events.json'), dbGet(base + '/notes.json'), dbGet(base + '/removed.json')
     ]).then(function (res){
       if (key !== sync.key) return false;
-      var removedRaw = res[4] && typeof res[4] === 'object' ? res[4] : {};
+      var removedRaw = res[5] && typeof res[5] === 'object' ? res[5] : {};
       Object.keys(removedRaw).forEach(function (id){
         var t = Number(removedRaw[id]) || 0;
         if (t > 0) state.removed[id] = Math.max(t, state.removed[id] || 0);
@@ -2071,7 +2272,7 @@ document.addEventListener('click', function (e){
   var id = t.getAttribute('data-id') || '';
   var date = t.getAttribute('data-date') || '';
   switch (act) {
-    case 'tab': ui.tab = t.getAttribute('data-tab') || 'log'; saveUi(); renderShell(); if (ui.tab === 'settings') renderSettingsPanel(); break;
+    case 'tab': ui.tab = t.getAttribute('data-tab') || 'log'; saveUi(); renderShell(); if (ui.tab === 'settings') renderSettingsPanel(); if (ui.tab === 'report') renderReportPanel(); break;
     case 'open-settings':
     if (window.innerWidth < 1024) { ui.tab = 'settings'; saveUi(); renderShell(); renderSettingsPanel(); }
     else openSheet('settings', {});
@@ -2130,6 +2331,21 @@ document.addEventListener('click', function (e){
     case 'room-new': newRoom(); break;
     case 'room-copy': copyInvite(); break;
     case 'sync-off': confirmSheet('연동을 끊을까요?', '이 기기의 기록은 그대로 남고, 남편 쪽 방과의 실시간 연결만 끊깁니다.', function (){ syncDisconnect(); renderAll(); toast('연동을 끊었어요'); }); break;
+    case 'report-open':
+    if (window.innerWidth < 1024) { ui.tab = 'report'; saveUi(); renderShell(); renderReportPanel(); }
+    else openSheet('report', {});
+    break;
+    case 'rep-period': ui.reportPeriod = t.getAttribute('data-v') || 'week'; saveUi(); renderReportPanel(); if (ui.sheet && ui.sheet.kind === 'report') renderSheet(); break;
+    case 'rep-shift': shiftReport(Number(t.getAttribute('data-v')) || 0); break;
+    case 'note-save': saveNote(); break;
+    case 'note-mood': if (ui.sheet && ui.sheet.kind === 'day') { var mv = t.getAttribute('data-v') || ''; ui.sheet.data.mood = ui.sheet.data.mood === mv ? '' : mv; renderSheet(); } break;
+    case 'log-plan': if (ui.sheet) { syncSheetFields(); ui.sheet.data.planMin = clamp(Number(t.getAttribute('data-v')) || 0, 0, 1440); renderSheet(); } break;
+    case 'log-emoji': if (ui.sheet) { syncSheetFields(); ui.sheet.data.emoji = t.getAttribute('data-v') || ''; renderSheet(); } break;
+    case 'act-day': if (ui.sheet) toggleActionDay(Number(t.getAttribute('data-v')) || 0); break;
+    case 'act-days-all': if (ui.sheet) { syncSheetFields(); ui.sheet.data.days = ui.sheet.data.days === '1111111' ? '' : '1111111'; renderSheet(); } break;
+    case 'prefs-open': openSheet('prefs', { from: (ui.sheet && ui.sheet.kind === 'report') ? 'report' : '' }); break;
+    case 'prefs-prod': if (ui.sheet && ui.sheet.kind === 'prefs') { syncSheetFields(); toggleProd(t.getAttribute('data-v') || ''); } break;
+    case 'prefs-save': savePrefsFromSheet(); break;
     case 'export-json': exportJson(); break;
     case 'import-json': { var wrap = t.closest('.set-wrap') || document; var ji = wrap.querySelector('.jsonInput'); if (ji) ji.click(); break; }
     case 'export-xlsx': exportXlsx(); break;
@@ -2148,7 +2364,10 @@ document.addEventListener('input', function (e){
     if (state.timer) { state.timer.title = t.value; persist(); }
     return;
   }
-  if (t.id === 'logStart' || t.id === 'logEnd') updateLogDurationHint();
+  if (t.id === 'logStart' || t.id === 'logEnd' || t.id === 'logPlan') updateLogDurationHint();
+  if (t.id === 'logPlan' && ui.sheet && ui.sheet.kind === 'log') {
+    ui.sheet.data.planMin = clamp(Math.round(Number(t.value) || 0), 0, 1440);
+  }
 });
 document.addEventListener('change', function (e){
   var t = e.target;
@@ -2198,6 +2417,20 @@ function logsOf(date){
 function totalMinutesOf(date){
   return logsOf(date).reduce(function (a, l){ return a + logMinutes(l); }, 0);
 }
+function planMinutesOf(date){
+  return logsOf(date).reduce(function (a, l){ return a + (l.planMin || 0); }, 0);
+}
+function signedMin(n){
+  if (!n) return '±0분';
+  n = Math.round(n);
+  return (n > 0 ? '+' : '−') + fmtDur(Math.abs(n));
+}
+function gapClass(n){
+  if (n > 5) return 'over';
+  if (n < -5) return 'under';
+  return 'on';
+}
+function logIcon(l){ return l.emoji || catOf(l.cat).icon; }
 
 function renderLogPanel(){
   var p = qs('.panel[data-panel="log"]');
@@ -2210,16 +2443,32 @@ function renderLogPanel(){
     var timer = state.timer;
 
     var cards = logs.map(function (l){
-      var c = catOf(l.cat);
       var range = (l.start || l.end) ? ((l.start || '--:--') + ' - ' + (l.end || '--:--')) : '시간 미입력';
+      var plan = l.planMin || 0;
+      var diff = plan ? logMinutes(l) - plan : 0;
       return '<button class="logcard" data-act="log-edit" data-id="' + esc(l.id) + '">' +
-        '<span class="ico" aria-hidden="true">' + c.icon + '</span>' +
+        '<span class="ico" aria-hidden="true">' + logIcon(l) + '</span>' +
         '<span class="ttl">' + esc(l.title || '기록') + '</span>' +
         starsHtml(l.rating) +
-        '<span class="meta"><span class="tm">' + esc(range) + '</span><span class="sep" aria-hidden="true">·</span><span class="len">' + fmtDur(logMinutes(l)) + '</span></span>' +
+        '<span class="meta"><span class="tm">' + esc(range) + '</span><span class="sep" aria-hidden="true">·</span><span class="len">' + fmtDur(logMinutes(l)) + '</span>' +
+          (plan ? '<span class="pgap ' + gapClass(diff) + '" title="계획 ' + fmtDur(plan) + ' / 실제 ' + fmtDur(logMinutes(l)) + '">' + signedMin(diff) + '</span>' : '') +
+        '</span>' +
         (l.memo ? '<span class="memo">' + esc(l.memo) + '</span>' : '') +
         '</button>';
     }).join('');
+
+    var planSum = logs.reduce(function (a, l){ return a + (l.planMin || 0); }, 0);
+    var planCount = logs.filter(function (l){ return l.planMin > 0; }).length;
+    var maxBar = Math.max(total, planSum, 60);
+    var gapBlock = planSum ? '<div class="lg-gap" data-gap-block>' +
+      '<div class="grow">' +
+        '<div class="grow-row"><span class="gk">계획</span><span class="gbar"><i class="plan" style="width:' + (planSum / maxBar * 100).toFixed(1) + '%"></i></span><b class="num">' + fmtTotal(planSum) + '</b></div>' +
+        '<div class="grow-row"><span class="gk">실제</span><span class="gbar"><i class="real" style="width:' + (total / maxBar * 100).toFixed(1) + '%"></i></span><b class="num" data-gap-actual>' + fmtTotal(total) + '</b></div>' +
+      '</div>' +
+      '<div class="gside"><span class="gcap">계획 격차</span>' +
+        '<b class="gval ' + gapClass(total - planSum) + '" data-gap-total>' + signedMin(total - planSum) + '</b>' +
+        '<span class="gsub">' + planCount + '개 기록</span></div>' +
+    '</div>' : '';
 
     var timerHtml;
     if (timer) {
@@ -2252,6 +2501,7 @@ function renderLogPanel(){
           '<b>민정의 하루</b>' +
         '</div>' +
         '<button class="pill" data-act="open-settings" data-sync-pill data-status="off" aria-label="실시간 연동"><span class="dot"></span><span data-sync-label>연동 전</span></button>' +
+        '<button class="iconbtn" data-act="report-open" aria-label="리포트">' + ic('chart') + '</button>' +
         '<button class="iconbtn" data-act="open-settings" aria-label="설정">' + ic('gear') + '</button>' +
       '</div>' +
       '<div class="panel-scroll">' +
@@ -2265,6 +2515,7 @@ function renderLogPanel(){
           '<div class="k">' + (isToday ? '오늘 기록' : '이 날 기록') + ' · ' + logs.length + '개</div>' +
           '<div class="v num" data-log-total>' + fmtTotal(total) + '</div>' +
         '</div>' +
+        gapBlock +
         timerHtml +
         '<div class="loglist">' + (cards || ('<div class="empty"><b>아직 기록이 없어요</b>오늘 한 일을 남겨보면<br>하루가 눈에 보이기 시작해요.' +
         ((!state.logs.length && !state.actions.length && !state.events.length) ? '<br><button class="btn sm" data-act="demo">' + ic('spark') + ' 예시 데이터로 둘러보기</button>' : '') +
@@ -2329,7 +2580,7 @@ function stopTimer(){
   var rec = {
     id: uid(), date: date, title: (t.title || '집중').slice(0, 80), cat: t.cat || 'growth',
     start: hhmm(startD), end: endHm, minutes: Math.min(mins, 1439),
-    rating: 0, memo: '', updatedAt: Date.now()
+    planMin: 0, emoji: '', rating: 0, memo: '', updatedAt: Date.now()
   };
   state.logs.push(rec);
   state.timer = null;
@@ -2366,6 +2617,9 @@ function updateLogDurationHint(){
   if (a == null || b == null) { h.textContent = '시작과 종료 시간을 넣어 주세요'; return; }
   var d = b - a;
   if (d < 0) d += 1440;
+  var plan = Math.round(Number(formVal('logPlan')) || 0);
+  var ph = el('planHint');
+  if (ph) ph.textContent = plan && d > 0 ? ('실제 ' + fmtDur(d) + ' · ' + signedMin(d - plan)) : '';
   h.textContent = d > 0 ? (fmtDur(d) + ' · 자정을 넘기면 다음 날로 계산해요') : '종료가 시작보다 빠르면 자정을 넘긴 것으로 봐요';
 }
 function logSheetSpec(d){
@@ -2373,6 +2627,12 @@ function logSheetSpec(d){
   var chips = CATS.map(function (c){
     return '<button class="chip" data-act="log-cat" data-v="' + c.key + '" aria-pressed="' + (d.cat === c.key ? 'true' : 'false') + '">' +
       '<span aria-hidden="true">' + c.icon + '</span>' + esc(c.label) + '</button>';
+  }).join('');
+  var planQuick = [0, 15, 30, 60, 90, 120].map(function (n){
+    return '<button class="chip" data-act="log-plan" data-v="' + n + '" aria-pressed="' + ((d.planMin || 0) === n ? 'true' : 'false') + '">' + (n ? n + '분' : '없음') + '</button>';
+  }).join('');
+  var emojis = LOG_EMOJIS.map(function (e){
+    return '<button class="emo" data-act="log-emoji" data-v="' + esc(e) + '" aria-pressed="' + ((d.emoji || '') === e ? 'true' : 'false') + '" aria-label="' + (e ? '아이콘 ' + esc(e) : '카테고리 아이콘') + '">' + (e || '기본') + '</button>';
   }).join('');
   var stars = [1, 2, 3, 4, 5].map(function (n){
     return '<button data-act="rate" data-v="' + n + '" class="' + (d.rating >= n ? 'on' : '') + '" aria-label="' + n + '점" aria-pressed="' + (d.rating === n ? 'true' : 'false') + '">' + ic('star') + '</button>';
@@ -2387,6 +2647,11 @@ function logSheetSpec(d){
         '<input type="time" id="logStart" value="' + esc(d.start) + '" aria-label="시작">' +
         '<input type="time" id="logEnd" value="' + esc(d.end) + '" aria-label="종료">' +
       '</div><div class="hint" id="durHint"></div></div>' +
+      '<div class="field"><label>계획 시간 <span class="lbl2">(비우면 격차 계산에서 빠져요)</span></label>' +
+        '<div class="chips planpick">' + planQuick + '</div>' +
+        '<div class="planline"><input type="number" id="logPlan" min="0" max="1440" step="5" value="' + ((d.planMin || 0) || '') + '" placeholder="0" aria-label="계획 시간(분)"><span>분</span>' +
+        '<span class="planhint" id="planHint"></span></div></div>' +
+      '<div class="field"><label>아이콘</label><div class="chips emojis">' + emojis + '</div></div>' +
       '<div class="field"><label>별점</label><div class="starpick">' + stars +
         '<span class="lbl">' + (d.rating ? d.rating + '점' : '아직 없음') + '</span></div></div>' +
       '<div class="field"><label for="logMemo">메모</label>' +
@@ -2411,6 +2676,8 @@ function saveLog(){
   if (mins < 0) mins += 1440;
   if (mins <= 0) { toast('종료 시간이 시작보다 늦어야 해요'); return; }
   if (!title) title = '기록';
+  var planField = formVal('logPlan');
+  var planMin = clamp(Math.round(Number(planField === '' ? (d.planMin || 0) : planField) || 0), 0, 1440);
   var existing = d.id ? state.logs.filter(function (l){ return l.id === d.id; })[0] : null;
   var rec = existing || { id: uid(), createdAt: Date.now() };
   rec.date = d.date || ui.date;
@@ -2419,6 +2686,8 @@ function saveLog(){
   rec.start = start;
   rec.end = end;
   rec.minutes = Math.round(mins);
+  rec.planMin = planMin;
+  rec.emoji = d.emoji || '';
   rec.rating = clamp(Number(d.rating) || 0, 0, 5);
   rec.memo = formVal('logMemo').slice(0, 600);
   rec.updatedAt = Date.now();
@@ -2474,19 +2743,68 @@ function actionStats(items){
   var pct = total ? Math.round(done / total * 100) : 0;
   return { total: total, done: done, skipped: skipped, pct: pct, left: Math.max(0, total - done) };
 }
-function dailyTemplateFor(date, text, cat){
-  return { id: uid(), date: date, text: text, state: 0, repeat: 'daily', parent: '', tpl: 1, createdAt: Date.now(), updatedAt: Date.now() };
+function daysOf(a){
+  if (!a) return '';
+  var d = normDays(a.days);
+  if (!d && a.tplId) {
+    var t = state.actions.filter(function (x){ return x.tpl && x.id === a.tplId; })[0];
+    if (t) d = normDays(t.days);
+  }
+  if (!d && a.repeat === 'daily') d = '1111111';
+  return d;
+}
+function daysLabel(days){
+  if (!days) return '';
+  if (days === '1111111') return '매일';
+  var on = [];
+  for (var i = 0; i < 7; i++) if (days.charAt(i) === '1') on.push(i);
+  if (on.join(',') === '0,1,2,3,4') return '평일';
+  if (on.join(',') === '5,6') return '주말';
+  return on.map(function (i){ return DOW_KO[i]; }).join('·');
+}
+function scheduledOn(days, date){ return !!days && days.charAt(dowMon(date)) === '1'; }
+function templateDays(a){
+  var t = a && a.tplId ? state.actions.filter(function (x){ return x.tpl && x.id === a.tplId; })[0] : null;
+  return normDays(t ? t.days : (a ? a.days : ''));
+}
+function instanceOn(tplId, date){
+  return state.actions.filter(function (x){ return !x.tpl && x.tplId === tplId && x.date === date; })[0] || null;
+}
+function routineStreak(a){
+  var days = a && a.tplId ? templateDays(a) : '';
+  if (!days) return 0;
+  var d = todayStr();
+  var todayInst = instanceOn(a.tplId, d);
+  if (scheduledOn(days, d) && (!todayInst || todayInst.state !== 1)) d = addDays(d, -1);
+  var n = 0;
+  for (var g = 0; g < 200; g++) {
+    if (scheduledOn(days, d)) {
+      var inst = instanceOn(a.tplId, d);
+      if (!inst || inst.state !== 1) break;
+      n++;
+    }
+    d = addDays(d, -1);
+  }
+  return n;
+}
+function dailyTemplateFor(date, text, days){
+  var d = normDays(days) || '1111111';
+  return {
+    id: uid(), date: date, text: text, state: 0, days: d, repeat: d === '1111111' ? 'daily' : '',
+    parent: '', tpl: 1, createdAt: Date.now(), updatedAt: Date.now()
+  };
 }
 function syncEnsureDaily(date){
   if (!date || !isYmd(date)) return false;
   var changed = false;
-  state.actions.filter(function (a){ return a.tpl && a.repeat === 'daily'; }).forEach(function (t){
-    if (date < t.date) return;
+  state.actions.filter(function (a){ return a.tpl && daysOf(a); }).forEach(function (t){
+    var days = daysOf(t);
+    if (date < t.date || !scheduledOn(days, date)) return;
     var id = t.id + '@' + date;
     var exists = state.actions.some(function (a){ return a.id === id && !a.tpl; });
     if (!exists && !state.removed[id]) {
       state.actions.push({
-        id: id, tplId: t.id, date: date, text: t.text, state: 0, repeat: '',
+        id: id, tplId: t.id, date: date, text: t.text, state: 0, repeat: '', days: days,
         parent: '', tpl: 0, createdAt: (t.createdAt || 0) + 1, updatedAt: Date.now()
       });
       changed = true;
@@ -2521,12 +2839,15 @@ function actionRow(a, kids, isKid){
   var tgIcon = st === 1 ? ic('check') : (st === 2 ? ic('x') : '');
   var label = st === 1 ? '완료' : (st === 2 ? '건너뜀' : '미완료');
   var next = st === 0 ? '완료' : (st === 1 ? '건너뜀' : '미완료');
-  var isDaily = !a.tpl && (a.tplId || state.actions.some(function (t){ return t.tpl && t.id === a.tplId; }));
+  var days = !a.tpl && a.tplId ? templateDays(a) : '';
+  var badge = daysLabel(days);
+  var streak = days ? routineStreak(a) : 0;
   return '<div class="act' + (isKid ? ' kid' : '') + (st === 1 ? ' done' : (st === 2 ? ' skip' : '')) + '" data-act-row="' + esc(a.id) + '">' +
     '<button class="tg" data-act="act-cycle" data-id="' + esc(a.id) + '" aria-label="' + esc(a.text) + ' — ' + label + ', 누르면 ' + next + '" aria-pressed="' + (st === 1 ? 'true' : 'false') + '">' + tgIcon + '</button>' +
     '<button class="txt" data-act="act-edit" data-id="' + esc(a.id) + '">' + esc(a.text) + '</button>' +
     '<div class="rt">' +
-      (isDaily ? '<span class="rb" title="매일 반복">매일</span>' : '') +
+      (badge ? '<span class="rb" title="반복 ' + esc(badge) + '">' + esc(badge) + '</span>' : '') +
+      (streak >= 2 ? '<span class="streak" title="' + streak + '일 연속 달성">🔥' + streak + '</span>' : '') +
       (!isKid ? '<button class="addkid" data-act="act-sub" data-id="' + esc(a.id) + '" aria-label="하위 항목 추가">' + ic('plus') + '<span class="ak">하위</span></button>' : '') +
       '<button class="more" data-act="act-edit" data-id="' + esc(a.id) + '" aria-label="수정">' + ic('dots') + '</button>' +
     '</div>' +
@@ -2690,7 +3011,7 @@ function openActionSheet(id, parentId){
     var parent = parentId ? state.actions.filter(function (x){ return x.id === parentId; })[0] : null;
     data = {
       id:'', date: parent ? parent.date : ui.date, text:'', state:0,
-      repeat:'', parent: parent ? parent.id : '', tpl:0
+      repeat:'', days:'', parent: parent ? parent.id : '', tpl:0
     };
   }
   openSheet('action', data);
@@ -2699,16 +3020,21 @@ function actionSheetSpec(d){
   var isEdit = !!d.id;
   var isDailyInstance = !!(d.tplId);
   var parent = d.parent ? state.actions.filter(function (x){ return x.id === d.parent; })[0] : null;
-  var repeatOn = isEdit ? (d.repeat === 'daily' ? true : isDailyInstance) : false;
+  var days = isEdit ? (templateDays(d) || normDays(d.days)) : normDays(d.days);
+  if (!days && d.repeat === 'daily') days = '1111111';
+  var dayChips = DOW_KO.map(function (label, i){
+    return '<button class="chip daychip" data-act="act-day" data-v="' + i + '" aria-pressed="' + (days.charAt(i) === '1' ? 'true' : 'false') + '">' + label + '</button>';
+  }).join('');
   return {
     title: isEdit ? '행동 수정' : (parent ? '하위 항목 추가' : '행동 추가'),
     body:
       (parent ? '<div class="field"><div class="hint" style="margin:0 0 8px">' + esc(parent.text) + ' 아래에 추가합니다.</div></div>' : '') +
       '<div class="field"><label for="actText">할 일</label>' +
         '<input type="text" id="actText" value="' + esc(d.text) + '" placeholder="예) 물 2L 마시기" autocomplete="off"></div>' +
-      '<div class="field"><label>반복</label>' +
-        '<div class="chips"><button class="chip" data-act="act-repeat" aria-pressed="' + (repeatOn || d.repeat === 'daily' ? 'true' : 'false') + '">' + ic('repeat') + ' 매일 반복</button></div>' +
-        '<div class="hint">' + (isDailyInstance ? '매일 반복 중인 행동이에요. 이 날의 내용만 바뀌고, 지우면 이 날만 건너뜀으로 표시돼요.' : '매일 반복하면 이 날부터 매일 목록에 자동으로 생겨요.') + '</div></div>',
+      '<div class="field"><label>반복 요일</label>' +
+        '<div class="chips"><button class="chip" data-act="act-days-all" aria-pressed="' + (days === '1111111' ? 'true' : 'false') + '">' + ic('repeat') + ' 매일</button></div>' +
+        '<div class="chips" style="margin-top:6px">' + dayChips + '</div>' +
+        '<div class="hint">' + (isDailyInstance ? '반복 중인 행동이에요. 이 날의 내용만 바뀌고, 지우면 이 날만 건너뜀으로 표시돼요.' : '고른 요일마다 이 날부터 목록에 자동으로 생겨요. 모두 끄면 한 번만 하는 행동이 돼요.') + '</div></div>',
     foot:
       (isEdit ? '<button class="btn danger sm" data-act="act-del" data-id="' + esc(d.id) + '">' + ic('trash') + (isDailyInstance ? ' 이 날 건너뛰기' : ' 삭제') + '</button>' : '') +
       '<div class="grow"></div>' +
@@ -2734,25 +3060,30 @@ function saveAction(){
     return;
   }
   var date = isYmd(d.date) ? d.date : ui.date;
+  var days = normDays(d.days);
   var rec;
-  if (d.repeat === 'daily' && !d.parent) {
-    var tpl = dailyTemplateFor(date, text.slice(0, 120));
+  if (days && !d.parent) {
+    var tpl = dailyTemplateFor(date, text.slice(0, 120), days);
     state.actions.push(tpl);
-    rec = {
-      id: tpl.id + '@' + date, tplId: tpl.id, date: date, text: text.slice(0, 120), state: 0,
-      repeat: '', parent: '', tpl: 0, createdAt: tpl.createdAt + 1, updatedAt: Date.now()
-    };
-    state.actions.push(rec);
     persist();
     closeSheet();
     renderGoalsPanel();
     syncPushRecord('actions', tpl);
-    syncPushRecord('actions', rec);
-    toast('매일 반복으로 추가했어요');
+    if (scheduledOn(days, date)) {
+      rec = {
+        id: tpl.id + '@' + date, tplId: tpl.id, date: date, text: text.slice(0, 120), state: 0,
+        repeat: '', days: days, parent: '', tpl: 0, createdAt: tpl.createdAt + 1, updatedAt: Date.now()
+      };
+      state.actions.push(rec);
+      persist();
+      renderGoalsPanel();
+      syncPushRecord('actions', rec);
+    }
+    toast(days === '1111111' ? '매일 반복으로 추가했어요' : daysLabel(days) + ' 반복으로 추가했어요');
     return;
   }
   rec = {
-    id: uid(), date: date, text: text.slice(0, 120), state: 0, repeat: '', parent: d.parent || '',
+    id: uid(), date: date, text: text.slice(0, 120), state: 0, repeat: '', days: '', parent: d.parent || '',
     tpl: 0, createdAt: Date.now(), updatedAt: Date.now()
   };
   state.actions.push(rec);
@@ -2761,6 +3092,27 @@ function saveAction(){
   renderGoalsPanel();
   syncPushRecord('actions', rec);
   toast(d.parent ? '하위 항목을 추가했어요' : '행동을 추가했어요');
+}
+
+function toggleActionDay(i){
+  var d = ui.sheet && ui.sheet.data;
+  if (!d) return;
+  syncSheetFields();
+  var days = normDays(d.days);
+  if (days.length !== 7) days = '0000000';
+  var arr = days.split('');
+  arr[i] = arr[i] === '1' ? '0' : '1';
+  var s = arr.join('');
+  d.days = s === '0000000' ? '' : s;
+  renderSheet();
+}
+function toggleProd(key){
+  var d = ui.sheet && ui.sheet.data;
+  if (!d || !key) return;
+  if (!Array.isArray(d.prod)) d.prod = prefs.prod.slice();
+  var i = d.prod.indexOf(key);
+  if (i >= 0) d.prod.splice(i, 1); else d.prod.push(key);
+  renderSheet();
 }
 
 /* ── app-calendar.js ── */
@@ -2775,6 +3127,9 @@ function eventsOn(date){
     if (y == null) y = 24 * 60 + 1;
     return x - y;
   });
+}
+function noteOf(date){
+  return state.notes.filter(function (n){ return n.date === date; })[0] || null;
 }
 function eventsInMonth(cursor){
   var d = parseYmd(cursor);
@@ -2901,10 +3256,12 @@ function monthHtml(cursor){
       if (entries.length >= 3) break;
     }
     var more = evs.length > entries.length ? '<span class="mmore">+' + (evs.length - entries.length) + '</span>' : '';
+    var note = noteOf(c.date);
     var cls = 'mcell' + (c.out ? ' out' : '') + (c.date === today ? ' today' : '') +
       (c.dow === 6 ? ' sun' : (c.dow === 5 ? ' sat' : ''));
     return '<div class="' + cls + '" data-act="cal-day" data-date="' + c.date + '" role="button" tabindex="0" aria-label="' + fmtDateKo(c.date) + ' 일정 ' + evs.length + '개">' +
       '<div class="hd"><span class="d num">' + Number(c.date.slice(8, 10)) + '</span>' +
+        (note && note.mood ? '<span class="mood" title="하루 회고">' + esc(note.mood) + '</span>' : '') +
         '<span class="plus" data-act="ev-add" data-date="' + c.date + '" role="button" aria-label="' + fmtDateKo(c.date) + '에 일정 추가">' + ic('plus') + '</span></div>' +
       '<div class="evs">' + entries.join('') + more + '</div>' +
     '</div>';
@@ -3105,6 +3462,10 @@ function openDaySheet(date){
 function daySheetSpec(d){
   var date = d.date || ui.date;
   var evs = eventsOn(date);
+  var note = noteOf(date);
+  var mood = d.mood != null ? d.mood : (note ? note.mood : '');
+  var noteText = note ? note.text : '';
+  var actual = totalMinutesOf(date), plan = planMinutesOf(date);
   var rows = evs.map(function (ev){
     var ph = ev.photoId ? state.photos[ev.photoId] : '';
     if (ev.photoId && !ph) ensurePhoto(ev.photoId);
@@ -3119,10 +3480,61 @@ function daySheetSpec(d){
     title: '일정',
     body:
       '<div class="dayhead"><b>' + esc((parseYmd(date).getMonth() + 1) + '월 ' + parseYmd(date).getDate() + '일') + '</b><span>' + DOW_KO[dowMon(date)] + '요일 · ' + evs.length + '개</span></div>' +
+      '<div class="daystats"><span>실제 <b class="num">' + fmtTotal(actual) + '</b></span>' +
+        '<span>계획 <b class="num">' + (plan ? fmtTotal(plan) : '—') + '</b></span>' +
+        (plan ? '<span>격차 <b class="num ' + gapClass(actual - plan) + '">' + signedMin(actual - plan) + '</b></span>' : '') +
+        '<span class="grow"></span><span>행동 ' + actionStats(actionsOf(date)).done + '/' + actionsOf(date).length + '</span></div>' +
       '<div class="daylist">' + (rows || '<div class="empty" style="margin-bottom:2px"><b>이 날은 비어 있어요</b>일정이나 사진을 남겨보세요.</div>') + '</div>' +
-      '<button class="btn block" data-act="day-add" data-date="' + date + '">' + ic('plus') + ' 일정 추가</button>',
+      '<button class="btn block" data-act="day-add" data-date="' + date + '">' + ic('plus') + ' 일정 추가</button>' +
+      '<div class="divider" style="margin:16px 0 12px"></div>' +
+      '<div class="sec-head" style="margin-bottom:8px"><h2>하루 회고</h2><span class="grow"></span>' +
+        '<button class="btn sm dark" data-act="note-save">저장</button></div>' +
+      '<div class="chips moods">' + MOODS.map(function (m){
+        return '<button class="chip moodchip" data-act="note-mood" data-v="' + esc(m.v) + '" aria-pressed="' + (mood === m.v ? 'true' : 'false') + '">' + esc(m.v) + ' ' + esc(m.label) + '</button>';
+      }).join('') + '</div>' +
+      '<textarea id="noteText" class="notebox" placeholder="오늘은 어땠나요? 잘한 것, 아쉬운 것 한 줄">' + esc(noteText) + '</textarea>' +
+      '<div class="hint" style="font-size:10.5px;color:var(--text-4);font-weight:600;margin-top:5px">기분과 회고는 달력 칸과 리포트에 함께 보여요.</div>',
     foot: '<div class="grow"></div><button class="btn" data-act="sheet-close">닫기</button>'
   };
+}
+
+function saveNote(){
+  var d = ui.sheet && ui.sheet.data;
+  if (!d) return;
+  var date = isYmd(d.date) ? d.date : ui.date;
+  var text = formVal('noteText').slice(0, 1200);
+  var mood = d.mood || '';
+  var existing = noteOf(date);
+  if (!mood && !text.trim()) {
+    if (existing) {
+      state.notes = state.notes.filter(function (n){ return n.date !== date; });
+      state.removed[date] = Date.now();
+      persist();
+      syncDeleteRecord('notes', date);
+      renderCalPanel();
+      renderReportPanel();
+      renderSheet();
+      toast('회고를 지웠어요');
+    } else {
+      toast('기분이나 회고를 남겨 주세요');
+    }
+    return;
+  }
+  var rec;
+  if (existing) {
+    rec = existing;
+    rec.mood = mood; rec.text = text; rec.updatedAt = Date.now();
+  } else {
+    rec = { id: date, date: date, mood: mood, text: text, updatedAt: Date.now() };
+    state.notes.push(rec);
+  }
+  delete state.removed[date];
+  persist();
+  renderCalPanel();
+  renderReportPanel();
+  renderSheet();
+  syncPushRecord('notes', rec);
+  toast('회고를 저장했어요');
 }
 
 /* ── 일정 시트 ──────────────────────────────────────────── */
@@ -3298,6 +3710,288 @@ function deleteEvent(id){
   toast('일정을 지웠어요');
 }
 
+/* ── app-report.js ── */
+/* ══════════════════════════════════════════════════════════════
+   민정의 하루 — 리포트: 계획 vs 실제(시간격차) · 카테고리 집계 · 회고
+   ══════════════════════════════════════════════════════════════ */
+
+function shiftReport(n){
+  if (ui.reportPeriod === 'day') ui.date = addDays(ui.date, n);
+  else if (ui.reportPeriod === 'week') ui.date = addDays(ui.date, 7 * n);
+  else ui.date = addMonths(ui.date, n);
+  ui.cursor = ui.date;
+  saveUi();
+  syncEnsureDaily(ui.date);
+  renderReportPanel();
+  if (ui.sheet && ui.sheet.kind === 'report') renderSheet();
+}
+
+function reportRange(){
+  var period = ui.reportPeriod || 'week';
+  var d = parseYmd(ui.date);
+  var dates = [], label = '';
+  if (period === 'day') {
+    dates = [ui.date];
+    label = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW_KO[dowMon(ui.date)] + ')';
+  } else if (period === 'month') {
+    var last = daysInMonth(d.getFullYear(), d.getMonth());
+    for (var i = 1; i <= last; i++) dates.push(d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(i));
+    label = (d.getMonth() + 1) + '월 ' + d.getFullYear();
+  } else {
+    dates = weekDates(ui.date);
+    label = Number(dates[0].slice(5, 7)) + '/' + Number(dates[0].slice(8, 10)) + ' – ' +
+      Number(dates[6].slice(5, 7)) + '/' + Number(dates[6].slice(8, 10));
+  }
+  return { period: period, dates: dates, label: label };
+}
+
+function reportLogs(dates){
+  var set = {};
+  dates.forEach(function (x){ set[x] = 1; });
+  return state.logs.filter(function (l){ return set[l.date]; });
+}
+
+function reportStats(dates){
+  var logs = reportLogs(dates);
+  var set = {};
+  dates.forEach(function (x){ set[x] = 1; });
+  var st = {
+    logs: logs, count: logs.length,
+    actual: 0, plan: 0, gap: 0, planCount: 0, absDiff: 0, ratingSum: 0, rated: 0,
+    byCat: {}, notes: state.notes.filter(function (n){ return set[n.date]; })
+  };
+  logs.forEach(function (l){
+    var m = logMinutes(l);
+    st.actual += m;
+    if (l.planMin > 0) {
+      st.plan += l.planMin;
+      st.planCount++;
+      st.absDiff += Math.abs(m - l.planMin);
+    }
+    if (l.rating > 0) { st.ratingSum += l.rating; st.rated++; }
+    var c = st.byCat[l.cat] || (st.byCat[l.cat] = { plan: 0, actual: 0, count: 0 });
+    c.actual += m;
+    c.plan += l.planMin || 0;
+    c.count++;
+  });
+  st.gap = st.actual - st.plan;
+  st.accuracy = st.plan > 0 ? clamp(Math.round((1 - st.absDiff / st.plan) * 100), 0, 100) : null;
+  st.rating = st.rated ? (st.ratingSum / st.rated) : 0;
+  st.cats = Object.keys(st.byCat).map(function (k){
+    return { key: k, label: catOf(k).label, icon: catOf(k).icon, plan: st.byCat[k].plan, actual: st.byCat[k].actual, count: st.byCat[k].count };
+  }).sort(function (a, b){ return b.actual - a.actual; });
+
+  var acts = state.actions.filter(function (a){ return !a.tpl && set[a.date]; });
+  var done = acts.filter(function (a){ return a.state === 1; }).length;
+  st.actDone = done;
+  st.actTotal = acts.length;
+  st.actPct = acts.length ? Math.round(done / acts.length * 100) : 0;
+  return st;
+}
+
+function reportCurrency(n){
+  if (!n) return '0원';
+  return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+}
+function signedMinShort(n){
+  n = Math.round(n);
+  if (!n) return '±0';
+  return (n > 0 ? '+' : '−') + Math.abs(n) + '분';
+}
+
+function reportBuckets(range){
+  if (range.period === 'day') {
+    return range.dates.map(function (d){ return { label: fmtDateShort(d), dates: [d] }; });
+  }
+  if (range.period === 'week') {
+    return range.dates.map(function (d){
+      return { label: DOW_KO[dowMon(d)] + ' ' + Number(d.slice(8, 10)), dates: [d], sub: d === todayStr() };
+    });
+  }
+  var out = [];
+  for (var i = 0; i < range.dates.length; i += 7) {
+    var chunk = range.dates.slice(i, i + 7);
+    out.push({ label: (i / 7 + 1) + '주', dates: chunk, sub: chunk.indexOf(todayStr()) >= 0 });
+  }
+  return out;
+}
+
+function reportBarsHtml(range){
+  var buckets = reportBuckets(range).map(function (b){
+    var s = reportStats(b.dates);
+    return { label: b.label, plan: s.plan, actual: s.actual, sub: b.sub };
+  });
+  var max = 30;
+  buckets.forEach(function (b){ max = Math.max(max, b.plan, b.actual); });
+  return '<div class="rbars">' + buckets.map(function (b){
+    var over = b.plan && b.actual > b.plan;
+    return '<div class="rbar' + (b.sub ? ' today' : '') + '">' +
+      '<span class="rbl">' + esc(b.label) + '</span>' +
+      '<span class="rbtrack"><i class="plan" style="width:' + (b.plan / max * 100).toFixed(1) + '%"></i>' +
+        '<i class="real' + (over ? ' over' : '') + '" style="width:' + (b.actual / max * 100).toFixed(1) + '%"></i></span>' +
+      '<span class="rbv num">' + (b.actual ? fmtTotal(b.actual) : '—') + '</span>' +
+      '<span class="rbg ' + gapClass(b.actual - b.plan) + '">' + (b.plan ? signedMinShort(b.actual - b.plan) : '') + '</span>' +
+    '</div>';
+  }).join('') + '</div>';
+}
+
+function reportBody(){
+  var range = reportRange();
+  var st = reportStats(range.dates);
+  var catMax = 30;
+  st.cats.forEach(function (c){ catMax = Math.max(catMax, c.actual); });
+
+  var catHtml = st.cats.length ? st.cats.map(function (c){
+    var share = st.actual ? Math.round(c.actual / st.actual * 100) : 0;
+    return '<div class="rcat">' +
+      '<span class="rcico" aria-hidden="true">' + esc(c.icon) + '</span>' +
+      '<span class="rcname">' + esc(c.label) + '</span>' +
+      '<span class="rctrack"><i style="width:' + (c.actual / catMax * 100).toFixed(1) + '%"></i></span>' +
+      '<span class="rcv num">' + fmtDur(c.actual) + '</span>' +
+      '<span class="rcp num">' + share + '%</span>' +
+      (c.plan ? '<span class="rcg ' + gapClass(c.actual - c.plan) + '">' + signedMin(c.actual - c.plan) + '</span>' : '<span class="rcg"></span>') +
+    '</div>';
+  }).join('') : '<div class="rep-empty">아직 기록이 없어요. 타임로그에 오늘 한 일을 남기면 여기에 쌓여요.</div>';
+
+  var moneyHtml = '';
+  if (prefs.hourly > 0) {
+    var prodMin = 0;
+    st.cats.forEach(function (c){ if (prefs.prod.indexOf(c.key) >= 0) prodMin += c.actual; });
+    var earn = prodMin / 60 * prefs.hourly;
+    var spend = (st.actual - prodMin) / 60 * prefs.hourly;
+    var net = earn - spend;
+    moneyHtml = '<div class="kpi"><span class="kk">생산 시간</span><b class="kv num">' + fmtDur(prodMin) + '</b></div>' +
+      '<div class="kpi"><span class="kk">시간 가치</span><b class="kv num ' + gapClass(net) + '">' + (net >= 0 ? '+' : '−') + reportCurrency(Math.abs(net)) + '</b>' +
+      '<span class="ks">' + reportCurrency(prefs.hourly) + '/시간 기준</span></div>';
+  }
+
+  var notesHtml = st.notes.slice().sort(function (a, b){ return a.date < b.date ? 1 : -1; }).slice(0, 8).map(function (n){
+    return '<div class="rnote"><span class="nd">' + fmtDateShort(n.date) + '</span>' +
+      '<span class="nm" aria-hidden="true">' + esc(n.mood || '·') + '</span>' +
+      '<span class="nt">' + (esc(n.text) || '<i>기분만 남김</i>') + '</span></div>';
+  }).join('') || '<div class="rep-empty">달력에서 날짜를 눌러 하루 회고를 남겨보세요.</div>';
+
+  var routines = state.actions.filter(function (a){ return a.tpl && daysOf(a); });
+  var routineHtml = routines.length ? routines.slice(0, 5).map(function (t){
+    var doneN = 0, schedN = 0;
+    range.dates.forEach(function (d){
+      if (!scheduledOn(daysOf(t), d)) return;
+      schedN++;
+      var inst = instanceOn(t.id, d);
+      if (inst && inst.state === 1) doneN++;
+    });
+    var streak = routineStreak({ tplId: t.id });
+    return '<div class="rroutine"><span class="rn">' + esc(t.text) + '</span>' +
+      '<span class="rd">' + esc(daysLabel(daysOf(t))) + '</span>' +
+      '<span class="rc num">' + doneN + '/' + schedN + '</span>' +
+      (streak >= 2 ? '<span class="rs">🔥' + streak + '</span>' : '') + '</div>';
+  }).join('') : '<div class="rep-empty">행동을 반복 요일과 함께 추가하면 달성률을 모아 보여드려요.</div>';
+
+  return '<div class="rep" data-rep="' + range.period + '">' +
+    '<div class="rep-bar">' +
+      '<div class="rep-chips">' +
+        [['day', '일'], ['week', '주'], ['month', '월']].map(function (p){
+          return '<button class="chip" data-act="rep-period" data-v="' + p[0] + '" aria-pressed="' + (range.period === p[0] ? 'true' : 'false') + '">' + p[1] + '</button>';
+        }).join('') +
+      '</div>' +
+      '<button class="iconbtn sm" data-act="rep-shift" data-v="-1" aria-label="이전">' + ic('left') + '</button>' +
+      '<b class="rep-label">' + esc(range.label) + '</b>' +
+      '<button class="iconbtn sm" data-act="rep-shift" data-v="1" aria-label="다음">' + ic('right') + '</button>' +
+    '</div>' +
+
+    '<div class="kpis k4">' +
+      '<div class="kpi"><span class="kk">실제 시간</span><b class="kv num" data-rep-actual="' + st.actual + '">' + fmtTotal(st.actual) + '</b><span class="ks">기록 ' + st.count + '개</span></div>' +
+      '<div class="kpi"><span class="kk">계획 시간</span><b class="kv num" data-rep-plan="' + st.plan + '">' + (st.plan ? fmtTotal(st.plan) : '—') + '</b><span class="ks">' + (st.planCount ? st.planCount + '개 기록' : '계획을 넣어보세요') + '</span></div>' +
+      '<div class="kpi"><span class="kk">시간격차</span><b class="kv num ' + gapClass(st.gap) + '" data-rep-gap="' + st.gap + '">' + (st.plan ? signedMin(st.gap) : '—') + '</b><span class="ks">실제 − 계획</span></div>' +
+      '<div class="kpi"><span class="kk">계획 정확도</span><b class="kv num" data-rep-acc="' + (st.accuracy == null ? '' : st.accuracy) + '">' + (st.accuracy == null ? '—' : st.accuracy + '%') + '</b><span class="ks">계획과 실제의 차이</span></div>' +
+    '</div>' +
+
+    '<div class="rcard">' +
+      '<div class="rchead"><h3>계획 vs 실제</h3><span class="legend"><i class="plan"></i>계획<i class="real"></i>실제</span></div>' +
+      reportBarsHtml(range) +
+    '</div>' +
+
+    '<div class="rcard">' +
+      '<div class="rchead"><h3>카테고리별 시간</h3><span class="rmeta">' + (st.accuracy != null ? '계획 정확도 ' + st.accuracy + '%' : '') + '</span></div>' +
+      catHtml +
+    '</div>' +
+
+    '<div class="rcard">' +
+      '<div class="rchead"><h3>오늘의 행동 · 만족도</h3></div>' +
+      '<div class="kpis k3">' +
+        '<div class="kpi"><span class="kk">행동 달성</span><b class="kv num">' + st.actDone + '/' + st.actTotal + '</b><span class="ks">' + st.actPct + '%</span></div>' +
+        '<div class="kpi"><span class="kk">평균 별점</span><b class="kv num">' + (st.rated ? st.rating.toFixed(1) : '—') + '</b><span class="ks">' + st.rated + '개 기록</span></div>' +
+        '<div class="kpi kp"><span class="kk">만족도</span>' + starsHtml(Math.round(st.rating)) + '<span class="ks">' + (st.rated ? '기록한 시간의 평균' : '별점을 남겨보세요') + '</span></div>' +
+      '</div>' +
+      '<div class="rroutines">' + routineHtml + '</div>' +
+    '</div>' +
+
+    '<div class="rcard">' +
+      '<div class="rchead"><h3>시간 가치</h3><span class="rmeta">이 기기 설정</span></div>' +
+      (prefs.hourly > 0 ? '<div class="kpis k2">' + moneyHtml + '</div>' +
+        '<div class="rhint">생산 카테고리: ' + esc(prefs.prod.map(function (k){ return catOf(k).label; }).join(' · ') || '없음') + ' <button class="linkbtn" data-act="prefs-open">바꾸기</button></div>'
+        : '<div class="rhint">시급을 넣으면 기록한 시간을 금액으로 바꿔 보여드려요. <button class="linkbtn" data-act="prefs-open">시급 설정</button></div>') +
+    '</div>' +
+
+    '<div class="rcard">' +
+      '<div class="rchead"><h3>회고</h3><span class="rmeta">' + st.notes.length + '일</span></div>' +
+      notesHtml +
+    '</div>' +
+  '</div>';
+}
+
+function renderReportPanel(){
+  var p = qs('.panel[data-panel="report"]');
+  if (!p) return;
+  keepFocus(function (){
+    p.innerHTML =
+      '<div class="panel-head"><h2 style="flex:1;font-size:15px;font-weight:800;letter-spacing:-.03em">리포트</h2>' +
+        '<button class="iconbtn sm" data-act="open-settings" aria-label="설정">' + ic('gear') + '</button></div>' +
+      '<div class="panel-scroll rep-panel">' + reportBody() + '</div>';
+  });
+}
+
+function reportSheetSpec(){
+  return {
+    title: '리포트',
+    wide: true,
+    body: reportBody(),
+    foot: '<div class="grow"></div><button class="btn" data-act="sheet-close">닫기</button>'
+  };
+}
+
+/* ── 시급 · 생산 카테고리 시트 ──────────────────────────── */
+function prefsSheetSpec(){
+  var d = { hourly: prefs.hourly || 0, prod: prefs.prod.slice() };
+  var cats = CATS.map(function (c){
+    return '<button class="chip" data-act="prefs-prod" data-v="' + c.key + '" aria-pressed="' + (d.prod.indexOf(c.key) >= 0 ? 'true' : 'false') + '">' +
+      '<span aria-hidden="true">' + c.icon + '</span>' + esc(c.label) + '</button>';
+  }).join('');
+  return {
+    title: '시간 가치 설정',
+    body:
+      '<div class="field"><label for="hourlyRate">내 시급(원/시간)</label>' +
+        '<input type="number" id="hourlyRate" min="0" max="1000000" step="500" value="' + (d.hourly || '') + '" placeholder="예) 20000" style="width:100%;height:40px;border:1px solid var(--line-2);border-radius:9px;padding:0 10px;font-size:14px">' +
+        '<div class="hint">0이거나 비우면 금액 없이 시간만 보여드려요. 이 기기에만 저장돼요.</div></div>' +
+      '<div class="field"><label>생산 시간으로 볼 카테고리</label><div class="chips">' + cats + '</div>' +
+        '<div class="hint">고른 카테고리는 +금액, 나머지는 −금액으로 계산해요.</div></div>',
+    foot: '<div class="grow"></div><button class="btn" data-act="sheet-close">취소</button>' +
+      '<button class="btn dark" data-act="prefs-save">저장</button>'
+  };
+}
+
+function savePrefsFromSheet(){
+  var d = ui.sheet && ui.sheet.data;
+  if (!d) return;
+  var from = d.from || '';
+  var hourly = clamp(Math.round(Number(formVal('hourlyRate')) || 0), 0, 1000000);
+  savePrefs({ hourly: hourly, prod: (d.prod || []).slice() });
+  closeSheet();
+  renderReportPanel();
+  if (from === 'report') openSheet('report', {});
+  toast(hourly ? '시급을 ' + reportCurrency(hourly) + '로 저장했어요' : '시간 가치 계산을 껐어요');
+}
+
 /* ── app-settings.js ── */
 /* ══════════════════════════════════════════════════════════════
    민정의 하루 — 설정 · 백업 · 예시 · 시작
@@ -3329,6 +4023,15 @@ function settingsBody(){
       (connected ? connectedBox : roomInput) +
     '</div>' +
     '<div class="set-group">' +
+      '<h3>시간 가치</h3>' +
+      '<p class="d">내 시급을 넣으면 기록한 시간을 금액으로 바꿔 리포트에 보여드려요. 생산 카테고리는 +금액, 나머지는 −금액이에요.</p>' +
+      '<div class="btns2">' +
+        '<button class="btn sm" data-act="prefs-open">' + ic('chart') + ' ' + (prefs.hourly ? reportCurrency(prefs.hourly) + '/시간' : '시급 설정') + '</button>' +
+        '<button class="btn sm" data-act="report-open">' + ic('chart') + ' 리포트 보기</button>' +
+      '</div>' +
+      '<div class="set-note">시급과 생산 카테고리는 이 기기에만 저장되고, 공개 배포본에는 들어가지 않아요.</div>' +
+    '</div>' +
+    '<div class="set-group">' +
       '<h3>백업</h3>' +
       '<p class="d">기록은 이 기기와 연결된 방에만 저장돼요. 가끔 백업 파일을 받아두면 안전해요.</p>' +
       '<div class="btns3">' +
@@ -3336,7 +4039,7 @@ function settingsBody(){
         '<button class="btn sm" data-act="import-json">' + ic('upload') + ' 불러오기</button>' +
         '<button class="btn sm" data-act="export-xlsx">' + ic('download') + ' 엑셀</button>' +
       '</div>' +
-      '<div class="set-note">JSON에는 사진까지 담겨요. 엑셀(.xlsx)은 시트 4개로 나눠 담고, 사진은 "있음"으로 표시해요.</div>' +
+      '<div class="set-note">JSON에는 회고·사진까지 담겨요. 엑셀(.xlsx)은 타임로그·행동·일정·회고·핵심 가치 5개 시트로 나눠 담아요.</div>' +
       '<input type="file" class="jsonInput" accept="application/json,.json" style="display:none">' +
     '</div>' +
     '<div class="set-group">' +
@@ -3427,9 +4130,9 @@ function copyInvite(){
 /* ── JSON 백업 ──────────────────────────────────────────── */
 function exportJson(){
   var payload = {
-    app: 'my-day', version: 2, exportedAt: new Date().toISOString(),
+    app: 'my-day', version: 3, exportedAt: new Date().toISOString(),
     room: displayRoom(),
-    data: { logs: state.logs, goals: state.goals, actions: state.actions, events: state.events, photos: state.photos }
+    data: { logs: state.logs, goals: state.goals, actions: state.actions, events: state.events, notes: state.notes, photos: state.photos }
   };
   var text = JSON.stringify(payload, null, 2);
   downloadBlob(new Blob([text], { type: 'application/json;charset=utf-8' }), '민정의하루-' + todayStr() + '.json');
@@ -3484,18 +4187,22 @@ function exportXlsx(){
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
     return (hmToMin(a.start) || 0) - (hmToMin(b.start) || 0);
   });
-  var logRows = [['날짜', '요일', '시작', '종료', '소요(분)', '소요(시간)', '카테고리', '제목', '별점', '메모']];
+  var logRows = [['날짜', '요일', '시작', '종료', '소요(분)', '소요(시간)', '계획(분)', '격차(분)', '카테고리', '제목', '별점', '메모']];
   logs.forEach(function (l){
     logRows.push([
       l.date, weekdayOf(l.date), l.start || '', l.end || '',
-      { v: logMinutes(l), s: XL_STYLE.num }, fmtDur(logMinutes(l)), catOf(l.cat).label,
-      l.title, l.rating ? l.rating : '', l.memo || ''
+      { v: logMinutes(l), s: XL_STYLE.num }, fmtDur(logMinutes(l)),
+      l.planMin || '', l.planMin ? logMinutes(l) - l.planMin : '',
+      catOf(l.cat).label,
+      l.emoji ? l.emoji + ' ' + l.title : l.title, l.rating ? l.rating : '', l.memo || ''
     ]);
   });
   logRows.push([
     { v:'합계', s: XL_STYLE.total }, '', '', '',
     { v: logs.reduce(function (a, l){ return a + logMinutes(l); }, 0), s: XL_STYLE.total },
-    '', '', '', '', ''
+    '', { v: logs.reduce(function (a, l){ return a + (l.planMin || 0); }, 0), s: XL_STYLE.total },
+    { v: logs.reduce(function (a, l){ return a + (l.planMin ? logMinutes(l) - l.planMin : 0); }, 0), s: XL_STYLE.total },
+    '', '', '', ''
   ]);
 
   var actRows = [['날짜', '구분', '상태', '내용', '상위 항목']];
@@ -3521,12 +4228,18 @@ function exportXlsx(){
   state.goals.slice().sort(function (a, b){ return (a.order || 0) - (b.order || 0); })
     .forEach(function (g, i){ goalRows.push([i + 1, g.title, g.icon]); });
 
+  var noteRows = [['날짜', '요일', '기분', '회고']];
+  state.notes.slice().sort(function (a, b){ return a.date < b.date ? 1 : -1; }).forEach(function (n){
+    noteRows.push([n.date, weekdayOf(n.date), n.mood || '', n.text || '']);
+  });
+
   var bytes = xlBuild({
     title: '민정의 하루',
     sheets: [
-      { name:'타임로그', cols:[12, 5, 7, 7, 9, 11, 8, 26, 5, 40], rows: logRows, filter: logRows.length - 1 },
+      { name:'타임로그', cols:[12, 5, 7, 7, 9, 11, 9, 9, 8, 26, 5, 40], rows: logRows, filter: logRows.length - 1 },
       { name:'행동', cols:[12, 9, 8, 34, 26], rows: actRows, filter: true },
       { name:'일정', cols:[12, 5, 7, 7, 30, 40, 8], rows: evRows, filter: true },
+      { name:'회고', cols:[12, 5, 6, 60], rows: noteRows, filter: true },
       { name:'핵심 가치', cols:[6, 20, 6], rows: goalRows, filter: true }
     ]
   });
@@ -3546,21 +4259,25 @@ function insertDemo(){
   }
   state.seeded = 1;
 
-  function pushLog(title, cat, start, end, rating, memo){
+  function pushLog(title, cat, start, end, rating, memo, planMin){
     var mins = hmToMin(end) - hmToMin(start);
     if (mins < 0) mins += 1440;
     state.logs.push({
       id: uid(), date: base, title: title, cat: cat, start: start, end: end,
-      minutes: Math.max(1, mins), rating: rating, memo: memo || '', updatedAt: now
+      minutes: Math.max(1, mins), planMin: planMin || 0, emoji: '', rating: rating, memo: memo || '', updatedAt: now
     });
     added++;
   }
   if (!logsOf(base).length) {
-    pushLog('아침 스트레칭', 'health', '06:51', '07:06', 4, '가볍게 몸 풀기');
-    pushLog('독서', 'study', '07:10', '08:00', 5, '책 30쪽 읽기');
-    pushLog('업무 정리', 'work', '09:00', '11:30', 3, '메일과 할 일 정리');
-    pushLog('점심', 'meal', '12:30', '13:10', 4, '');
-    pushLog('저녁 산책', 'health', '18:00', '19:00', 5, '천천히 한 바퀴');
+    pushLog('아침 스트레칭', 'health', '06:51', '07:06', 4, '가볍게 몸 풀기', 20);
+    pushLog('독서', 'study', '07:10', '08:00', 5, '책 30쪽 읽기', 45);
+    pushLog('업무 정리', 'work', '09:00', '11:30', 3, '메일과 할 일 정리', 150);
+    pushLog('점심', 'meal', '12:30', '13:10', 4, '', 30);
+    pushLog('저녁 산책', 'health', '18:00', '19:00', 5, '천천히 한 바퀴', 45);
+  }
+  if (!noteOf(base)) {
+    state.notes.push({ id: base, date: base, mood: '🙂', text: '오전 집중이 잘 됐고, 오후에는 정리가 느렸어. 내일은 오전에 어려운 일부터.', updatedAt: now });
+    added++;
   }
 
   function pushAction(text, stateVal, parent){
@@ -3668,7 +4385,7 @@ function wipeAll(){
   var tombs = {};
   if (sync.key) {
     var now = Date.now();
-    state.logs.concat(state.actions, state.events).forEach(function (r){ if (r && r.id) tombs[r.id] = now; });
+    state.logs.concat(state.actions, state.events, state.notes).forEach(function (r){ if (r && r.id) tombs[r.id] = now; });
   }
   state = blankState();
   state.seeded = 1;
