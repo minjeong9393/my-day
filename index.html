@@ -2343,6 +2343,11 @@ document.addEventListener('click', function (e){
     case 'log-emoji': if (ui.sheet) { syncSheetFields(); ui.sheet.data.emoji = t.getAttribute('data-v') || ''; renderSheet(); } break;
     case 'act-day': if (ui.sheet) toggleActionDay(Number(t.getAttribute('data-v')) || 0); break;
     case 'act-days-all': if (ui.sheet) { syncSheetFields(); ui.sheet.data.days = ui.sheet.data.days === '1111111' ? '' : '1111111'; renderSheet(); } break;
+    case 'act-del-all': {
+      var tid = id;
+      confirmSheet('반복을 삭제할까요?', '이 반복으로 생긴 항목이 모두 사라지고 앞으로도 생기지 않아요. 타임로그 기록은 그대로 남습니다.', function (){ deleteRoutine(tid); });
+      break;
+    }
     case 'prefs-open': openSheet('prefs', { from: (ui.sheet && ui.sheet.kind === 'report') ? 'report' : '' }); break;
     case 'prefs-prod': if (ui.sheet && ui.sheet.kind === 'prefs') { syncSheetFields(); toggleProd(t.getAttribute('data-v') || ''); } break;
     case 'prefs-save': savePrefsFromSheet(); break;
@@ -2918,6 +2923,20 @@ function cycleAction(id){
   renderGoalsPanel();
   syncPushRecord('actions', a);
 }
+function deleteRoutine(tplId){
+  if (!tplId) return;
+  var ids = state.actions.filter(function (a){ return a.id === tplId || a.tplId === tplId; }).map(function (a){ return a.id; });
+  if (!ids.length) return;
+  state.actions = state.actions.filter(function (a){ return ids.indexOf(a.id) < 0; });
+  var now = Date.now();
+  ids.forEach(function (id){ state.removed[id] = now; });
+  persist();
+  closeSheet();
+  renderGoalsPanel();
+  renderReportPanel();
+  ids.forEach(function (id){ syncDeleteRecord('actions', id); });
+  toast('반복을 삭제했어요');
+}
 function deleteAction(id){
   var a = state.actions.filter(function (x){ return x.id === id; })[0];
   if (!a) return;
@@ -3034,7 +3053,8 @@ function actionSheetSpec(d){
       '<div class="field"><label>반복 요일</label>' +
         '<div class="chips"><button class="chip" data-act="act-days-all" aria-pressed="' + (days === '1111111' ? 'true' : 'false') + '">' + ic('repeat') + ' 매일</button></div>' +
         '<div class="chips" style="margin-top:6px">' + dayChips + '</div>' +
-        '<div class="hint">' + (isDailyInstance ? '반복 중인 행동이에요. 이 날의 내용만 바뀌고, 지우면 이 날만 건너뜀으로 표시돼요.' : '고른 요일마다 이 날부터 목록에 자동으로 생겨요. 모두 끄면 한 번만 하는 행동이 돼요.') + '</div></div>',
+        '<div class="hint">' + (isDailyInstance ? '반복 중인 행동이에요. 이 날의 내용만 바뀌고, 지우면 이 날만 건너뜀으로 표시돼요.' : '고른 요일마다 이 날부터 목록에 자동으로 생겨요. 모두 끄면 한 번만 하는 행동이 돼요.') + '</div>' +
+        (isDailyInstance ? '<div class="hint" style="margin-top:7px"><button class="linkbtn" data-act="act-del-all" data-id="' + esc(d.tplId) + '">이 반복 삭제</button> — 앞으로 생기지 않게 해요. 시간 기록은 그대로 남아요.</div>' : '') + '</div>',
     foot:
       (isEdit ? '<button class="btn danger sm" data-act="act-del" data-id="' + esc(d.id) + '">' + ic('trash') + (isDailyInstance ? ' 이 날 건너뛰기' : ' 삭제') + '</button>' : '') +
       '<div class="grow"></div>' +
