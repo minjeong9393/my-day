@@ -13,9 +13,9 @@
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=5">
-<link rel="apple-touch-icon" href="icon-192.png?v=5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=1">
 <link rel="apple-touch-icon" href="icon-192.png?v=1">
 <style>
 /* ─────────────────────────────────────────────────────────────
@@ -356,8 +356,8 @@ img{display:block;max-width:100%}
   font-size:10.5px;font-weight:800;color:var(--text-3);text-align:center;
   padding:2px 0 7px;letter-spacing:.02em;
 }
-.wkhead div:nth-child(6){color:#7996CC}
-.wkhead div:nth-child(7){color:#E38B8B}
+.wkhead div:nth-child(1){color:#E38B8B}
+.wkhead div:nth-child(7){color:#7996CC}
 .mgrid{
   flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
   grid-auto-rows:minmax(0,1fr);
@@ -391,6 +391,7 @@ img{display:block;max-width:100%}
 }
 .evline i{width:3px;height:3px;border-radius:50%;background:var(--text-3);flex:0 0 auto}
 .evline b{font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;font-size:9.3px}
+.evline .et{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mmedia{position:relative;display:block;width:100%;flex:0 0 auto}
 .mthumb{
   width:100%;height:72px;border-radius:5px;object-fit:cover;display:block;
@@ -823,8 +824,10 @@ img{display:block;max-width:100%}
   .mthumb{height:38px;border-radius:4px}
   .msticker{height:38px;font-size:16px;border-radius:4px}
   .mcap{font-size:6.8px;padding:8px 2px 1px}
-  .evline{font-size:8.6px;gap:2px}
-  .evline b{display:none}
+  .evline{font-size:7.8px;gap:2px;line-height:1.45;align-items:flex-start}
+  .evline i{margin-top:3.4px}
+  .evline b{display:inline;font-size:7.4px;letter-spacing:-.03em;margin-right:1px;margin-top:.2px}
+  .evline .et{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
   .mcell .hd{min-height:16px}
   .wk-days,.wk-grid,.wk-scroll{padding-left:0;padding-right:0}
   .wk-days{grid-template-columns:34px repeat(7,minmax(0,1fr))}
@@ -1224,7 +1227,8 @@ var INVITE_BASE = 'https://minjeong9393.github.io/my-day/';
 
 var MONTHS = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
 var MONTHS_SHORT = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-var DOW_KO = ['월','화','수','목','금','토','일'];
+var DOW_KO = ['월','화','수','목','금','토','일'];   /* 반복 요일 저장 순서(0=월 … 6=일) */
+var DOW_SUN = ['일','월','화','수','목','금','토'];   /* 달력 표시 순서(0=일 … 6=토) */
 var DOW_EN = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
 
 var CATS = [
@@ -1317,7 +1321,8 @@ function parseYmd(s){
 }
 function addDays(s, n){ var d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); }
 function daysInMonth(y, m){ return new Date(y, m + 1, 0).getDate(); }
-function dowMon(s){ return (parseYmd(s).getDay() + 6) % 7; }   /* 0=월 … 6=일 */
+function dowMon(s){ return (parseYmd(s).getDay() + 6) % 7; }   /* 0=월 … 6=일 (반복 요일 저장용) */
+function dowSun(s){ return parseYmd(s).getDay(); }               /* 0=일 … 6=토 (달력 주 시작용) */
 function isYmd(s){ return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
 function todayStr(){ return ymd(new Date()); }
 function fmtDateKo(s){
@@ -3041,7 +3046,8 @@ function actionSheetSpec(d){
   var parent = d.parent ? state.actions.filter(function (x){ return x.id === d.parent; })[0] : null;
   var days = isEdit ? (templateDays(d) || normDays(d.days)) : normDays(d.days);
   if (!days && d.repeat === 'daily') days = '1111111';
-  var dayChips = DOW_KO.map(function (label, i){
+  var dayChips = DOW_SUN.map(function (label, k){
+    var i = (k + 6) % 7;   /* 일요일부터 보여 주고, 저장 값은 월요일 기준 그대로 */
     return '<button class="chip daychip" data-act="act-day" data-v="' + i + '" aria-pressed="' + (days.charAt(i) === '1' ? 'true' : 'false') + '">' + label + '</button>';
   }).join('');
   return {
@@ -3156,7 +3162,7 @@ function eventsInMonth(cursor){
   var pre = d.getFullYear() + '-' + pad(d.getMonth() + 1);
   return state.events.filter(function (e){ return e.date.indexOf(pre) === 0; });
 }
-function weekStart(date){ return addDays(date, -dowMon(date)); }
+function weekStart(date){ return addDays(date, -dowSun(date)); }
 function weekDates(date){
   var s = weekStart(date), out = [];
   for (var i = 0; i < 7; i++) out.push(addDays(s, i));
@@ -3239,14 +3245,14 @@ var calScrollKey = '';
 function monthCells(cursor){
   var d = parseYmd(cursor);
   var y = d.getFullYear(), m = d.getMonth();
-  var firstIdx = dowMon(ymd(new Date(y, m, 1)));
+  var firstIdx = dowSun(ymd(new Date(y, m, 1)));
   var total = daysInMonth(y, m);
   var rows = Math.max(5, Math.ceil((firstIdx + total) / 7));
   var start = new Date(y, m, 1 - firstIdx);
   var out = [];
   for (var i = 0; i < rows * 7; i++) {
     var dd = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
-    out.push({ date: ymd(dd), out: dd.getMonth() !== m, dow: i % 7 });
+    out.push({ date: ymd(dd), out: dd.getMonth() !== m, dow: i % 7 });   /* 0=일 … 6=토 */
   }
   return out;
 }
@@ -3271,14 +3277,14 @@ function monthHtml(cursor){
         entries.push('<span class="msticker" aria-hidden="true">' + esc(ev.sticker) + '</span>');
       } else {
         entries.push('<span class="evline"><i style="background:' + colorInk(ev.color) + '"></i>' +
-          (ev.start ? '<b>' + esc(ev.start) + '</b>' : '') + esc(ev.title || '일정') + '</span>');
+          (ev.start ? '<b>' + esc(ev.start) + '</b>' : '') + '<span class="et">' + esc(ev.title || '일정') + '</span></span>');
       }
       if (entries.length >= 3) break;
     }
     var more = evs.length > entries.length ? '<span class="mmore">+' + (evs.length - entries.length) + '</span>' : '';
     var note = noteOf(c.date);
     var cls = 'mcell' + (c.out ? ' out' : '') + (c.date === today ? ' today' : '') +
-      (c.dow === 6 ? ' sun' : (c.dow === 5 ? ' sat' : ''));
+      (c.dow === 0 ? ' sun' : (c.dow === 6 ? ' sat' : ''));
     return '<div class="' + cls + '" data-act="cal-day" data-date="' + c.date + '" role="button" tabindex="0" aria-label="' + fmtDateKo(c.date) + ' 일정 ' + evs.length + '개">' +
       '<div class="hd"><span class="d num">' + Number(c.date.slice(8, 10)) + '</span>' +
         (note && note.mood ? '<span class="mood" title="하루 회고">' + esc(note.mood) + '</span>' : '') +
@@ -3287,7 +3293,7 @@ function monthHtml(cursor){
     '</div>';
   }).join('');
   return '<div class="month">' +
-    '<div class="wkhead"><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div><div>일</div></div>' +
+    '<div class="wkhead">' + DOW_SUN.map(function (w){ return '<div>' + w + '</div>'; }).join('') + '</div>' +
     '<div class="mgrid">' + body + '</div>' +
   '</div>';
 }
@@ -3320,9 +3326,9 @@ function weekHtml(cursor){
   var today = todayStr();
   var HH = 44;
   var head = '<div class="wk-days"><div></div>' + dates.map(function (d, i){
-    var cls = i === 6 ? ' sun' : (i === 5 ? ' sat' : '');
+    var cls = i === 0 ? ' sun' : (i === 6 ? ' sat' : '');
     return '<div class="wd" data-act="cal-goto-day" data-date="' + d + '" role="button" tabindex="0" aria-label="' + fmtDateKo(d) + ' 하루 보기">' +
-      '<div class="lbl' + cls + '">' + DOW_KO[i] + '</div>' +
+      '<div class="lbl' + cls + '">' + DOW_SUN[i] + '</div>' +
       '<div class="dd' + (d === today ? ' today' : '') + (cls ? cls : '') + '"><b>' + Number(d.slice(8, 10)) + '</b></div></div>';
   }).join('') + '</div>';
 
@@ -3357,7 +3363,7 @@ function weekHtml(cursor){
         (ev.memo && hgt > 52 ? '<span class="mm">' + esc(ev.memo) + '</span>' : '') +
       '</span>';
     }).join('');
-    return '<div class="wk-col' + (i === 6 ? ' sun' : '') + (d === today ? ' today' : '') + '" data-act="week-slot" data-date="' + d + '">' + evHtml + '</div>';
+    return '<div class="wk-col' + (i === 0 ? ' sun' : '') + (d === today ? ' today' : '') + '" data-act="week-slot" data-date="' + d + '">' + evHtml + '</div>';
   }).join('');
 
   return '<div class="week">' + head +
@@ -3423,8 +3429,8 @@ function yearHtml(cursor){
       if (ph) media = '<img src="' + ph + '" alt="">';
       else if (ev0 && ev0.sticker) media = '<span class="st" aria-hidden="true">' + esc(ev0.sticker) + '</span>';
       else if (ev0) media = '<span class="kw">' + esc((ev0.title || '').slice(0, 3)) + '</span>';
-      var dow = dowMon(date);
-      cells += '<div class="yr-cell' + (dow === 6 ? ' sun' : (dow === 5 ? ' sat' : '')) + (date === today ? ' today' : '') + '" data-act="cal-day" data-date="' + date + '" role="button" tabindex="0" title="' + esc(fmtDateKo(date) + (evs.length ? ' · ' + evs.map(function (e){ return e.title; }).join(', ') : '')) + '" aria-label="' + esc(fmtDateKo(date) + ' 일정 ' + evs.length + '개') + '">' +
+      var dow = dowSun(date);
+      cells += '<div class="yr-cell' + (dow === 0 ? ' sun' : (dow === 6 ? ' sat' : '')) + (date === today ? ' today' : '') + '" data-act="cal-day" data-date="' + date + '" role="button" tabindex="0" title="' + esc(fmtDateKo(date) + (evs.length ? ' · ' + evs.map(function (e){ return e.title; }).join(', ') : '')) + '" aria-label="' + esc(fmtDateKo(date) + ' 일정 ' + evs.length + '개') + '">' +
         '<div class="nd">' + d + '</div>' + media +
         (evs.length ? '<i class="bar" style="background:' + (ev0 && ev0.color ? colorInk(ev0.color) : '#9CA3AF') + '"></i>' : '') +
       '</div>';

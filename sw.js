@@ -1,5 +1,5 @@
 /* 민정의 하루 — 오프라인 캐시. 앱을 고치면 CACHE 이름을 올려 주세요. */
-const CACHE = 'my-day-v6';
+const CACHE = 'my-day-v7';
 const ASSETS = [
   './',
   './index.html',
